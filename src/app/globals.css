@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* This site has one light theme. shadcn dark: styles apply only under a .dark class, which is never set. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-headline);
+  --font-mono: var(--font-label);
+
+  /* shadcn color names, mapped onto the --c-* tokens below */
+  --color-background: var(--c-bg);
+  --color-foreground: var(--c-text);
+  --color-primary: var(--c-primary);
+  --color-primary-foreground: var(--c-on-primary);
+  --color-secondary: var(--c-accent-light);
+  --color-secondary-foreground: var(--c-text);
+  --color-muted: var(--c-surface-hover);
+  --color-muted-foreground: var(--c-text-muted);
+  --color-accent: var(--c-surface-hover);
+  --color-accent-foreground: var(--c-text);
+  --color-destructive: var(--c-error);
+  --color-border: var(--c-border);
+  --color-input: var(--c-border-strong);
+  --color-ring: var(--c-primary);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  :root {
+    /* Change the colors here. Every component reads these tokens, so the
+       whole page follows. The background is a soft sky gradient behind
+       frosted glass panels; keep text colors dark enough to read on it. */
+    color-scheme: light;
+    --c-bg: #dfe6ee;
+    --c-sky: linear-gradient(180deg, #c9d8e8 0%, #dfe6ee 35%, #ece9e4 70%, #efe0d2 100%);
+    --c-sky-detail:
+      radial-gradient(70% 45% at 85% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
+      radial-gradient(60% 40% at 8% 100%, rgba(120, 150, 200, 0.18), transparent 70%);
+    --c-text: #17202b;
+    --c-text-secondary: #333f4d;
+    --c-text-muted: #4a5664;
+    --c-primary: #1f3a5f;
+    --c-primary-hover: #2a4c79;
+    --c-on-primary: #ffffff;
+    --c-accent-light: #e3e9f2;
+    --c-accent: #d9822b;
+    --c-surface: rgba(255, 255, 255, 0.5);
+    --c-surface-raised: rgba(255, 255, 255, 0.62);
+    --c-surface-hover: rgba(255, 255, 255, 0.78);
+    --c-field: rgba(255, 255, 255, 0.82);
+    --c-border: rgba(255, 255, 255, 0.9);
+    --c-border-soft: rgba(23, 32, 43, 0.09);
+    --c-border-strong: rgba(23, 32, 43, 0.32);
+    --c-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 40px -22px rgba(31, 58, 95, 0.35);
+    --c-shadow-float: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 60px -20px rgba(31, 58, 95, 0.4);
+    --c-avatar-shadow: 0 10px 24px -10px rgba(31, 58, 95, 0.45);
+    --c-button-shadow: 0 12px 24px -12px rgba(31, 58, 95, 0.7);
+    --c-chip-shadow: 0 6px 14px -6px rgba(31, 58, 95, 0.35);
+    --c-blur: 20px;
+    --c-glass-saturate: 140%;
+    --c-error: #a63c33;
+    --c-success: #2c7350;
+    --radius: 0.875rem;
+  }
+
+  * {
+    border-color: var(--c-border);
+  }
+
+  body {
+    background: var(--c-sky-detail), var(--c-sky);
+    background-color: var(--c-bg);
+    background-attachment: fixed;
+    color: var(--c-text-secondary);
+    font-family: var(--font-body), system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Frosted glass panel. Sits on the sky only, never on a plain ground. */
+  .glass {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    box-shadow: var(--c-shadow);
+    -webkit-backdrop-filter: blur(var(--c-blur)) saturate(var(--c-glass-saturate));
+    backdrop-filter: blur(var(--c-blur)) saturate(var(--c-glass-saturate));
+  }
+
+  .glass-raised {
+    background: var(--c-surface-raised);
+    box-shadow: var(--c-shadow-float);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: var(--c-surface-hover);
+    }
+  }
+
+  .label-mono {
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Icon chip in a link row. Drifts 2px on a slow loop; the delay staggers rows. */
+  .icon-chip {
+    animation: chip-drift 7s ease-in-out infinite;
+    animation-delay: var(--chip-delay, 0s);
+  }
+
+  @keyframes chip-drift {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-chip {
+      animation: none;
+    }
+  }
+}
