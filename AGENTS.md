@@ -4,13 +4,13 @@ This folder is a networking bio page template. The person you are helping wants 
 
 ## How to help
 
-1. Run `npm install`, then start the page with `npm run dev` and show the person the sample.
+1. If the folder is empty, clone https://github.com/techwithtam/bio-page-networking into it. Run `npm install`, then start the page with `npm run dev` and show the person the sample.
 2. Ask for their details in small groups, not all at once: name, title and company; tagline; phone and email; links; social profiles. Remind them that the phone number and email will be public and saved into the contact file anyone can download.
 3. Edit `src/data/profile.ts` only. Every page value comes from that file. Keep `SAMPLE_VALUES` as it is: it is the safety check that stops a live deploy while sample details remain.
 4. If they have a photo, help them save a square JPEG or PNG under 200 KB in `public/` and set `photoPath`. Resize it first if it's large.
 5. Show them the page on their computer and let them ask for changes. Use the phone-width view to check it.
 6. Ask whether they want the contact form. If yes, walk them through step 4 of `SETUP.md` for email, Notion or both. They create accounts and API keys themselves; you put the values in `.env.local`. Never print a key back, put it in a commit, or paste it into another file.
-7. For GitHub and Vercel, follow steps 5 and 6 of `SETUP.md`. Keep the repository private unless they choose otherwise.
+7. For GitHub and Vercel, follow steps 5 and 6 of `SETUP.md`. A cloned copy still points at the template's repository, so set `origin` to their own new repository before pushing. Keep their repository private unless they choose otherwise.
 8. Finish with step 7 of `SETUP.md` (QR code and NFC sticker) and step 8 (testing on a real phone).
 
 ## Ask before you

@@ -2,9 +2,15 @@
 
 These steps take you from the downloaded folder to a live page with a QR code. Steps 1 to 3 happen on your computer, and nothing goes online until step 5.
 
-## 1. Run the sample page
+## 1. Get the code and run the sample page
 
-Install Node.js 20 or later from [nodejs.org](https://nodejs.org) if you don't have it. Then, in this folder:
+Get your own copy of the code in one of three ways:
+
+- On GitHub, choose **Use this template**, then **Create a new repository**, and make it private. This gives you your own repository, so you can skip step 5.
+- Clone it: `git clone https://github.com/techwithtam/bio-page-networking`.
+- Download it: on GitHub, choose **Code**, then **Download ZIP**, and unzip it.
+
+Install Node.js 20 or later from [nodejs.org](https://nodejs.org) if you don't have it. Then, in the project folder:
 
 ```bash
 npm install
@@ -90,7 +96,18 @@ Restart `npm run dev` after changing `.env.local`, then send yourself a test fro
 
 ## 5. Put the code on GitHub
 
-Create a free account at [github.com](https://github.com) and a new **private** repository. Then, in this folder:
+Skip this step if you used **Use this template** in step 1. Otherwise, create a free account at [github.com](https://github.com) and a new, empty **private** repository. Then, in the project folder:
+
+If you cloned the code:
+
+```bash
+git add .
+git commit -m "My bio page"
+git remote set-url origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+git push -u origin main
+```
+
+If you downloaded the ZIP:
 
 ```bash
 git init

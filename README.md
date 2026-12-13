@@ -15,10 +15,11 @@ It is a free alternative to paid digital business card apps. You own the page an
 
 ## Set it up with Claude
 
-Open this folder in Claude Code (in the Claude desktop app, choose **Code**, then open the folder) and paste:
+In the Claude desktop app, choose **Code**, open an empty folder where you want the project to live, and paste:
 
 ```text
-Help me set up this networking bio page for myself. Read AGENTS.md first.
+Clone https://github.com/techwithtam/bio-page-networking into this folder
+and help me set up the networking bio page for myself. Read AGENTS.md first.
 Ask me for my details one group at a time, update the profile, and show me
 the page running on my computer before we put it online. Ask before you sign
 in to anything, create an account, or publish.
